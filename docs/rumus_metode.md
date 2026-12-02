@@ -7,7 +7,7 @@ Versi scikit-learn: 1.9.1 (`requirements.txt`).
 Notasi umum:
 
 | Simbol | Arti |
-|---|---|
+| --- | --- |
 | $N$ | jumlah dokumen (nama desa) |
 | $K$ | jumlah kelas (38 provinsi atau 7 wilayah) |
 | $V$ | ukuran vocab (jumlah n-gram unik setelah `min_df`) |
@@ -29,7 +29,7 @@ TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=T
 
 Setiap kata diberi spasi di depan dan di belakang, lalu dipotong menjadi n-gram 2 sampai 4 huruf. N-gram tidak melewati batas kata.
 
-```
+```text
 "cibodas" → " c" "ci" "ib" ... "s "  " ci" "cib" ... "as "  " cib" ... "das "
 ```
 
@@ -350,7 +350,7 @@ $$
 Hasil di $k=7$:
 
 | | K-Means | Ward |
-|---|---|---|
+| --- | --- | --- |
 | ARI vs wilayah | 0,418 | 0,456 |
 | ARI vs provinsi | 0,165 | 0,182 |
 
