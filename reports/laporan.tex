@@ -29,7 +29,7 @@ Muhammad Ihza Dzikrullah (L0124024), Andre Saputra (L0124038)}
 \maketitle
 
 \begin{abstract}
-Nama desa di Indonesia menyimpan jejak bahasa dan budaya daerahnya, misalnya awalan ``Ci-'' di tanah Sunda atau akhiran ``-rejo'' di Jawa. Penelitian ini mengukur seberapa banyak informasi tersebut dapat diekstraksi dari susunan huruf saja, memakai 83.758 nama desa dan kelurahan dari kode wilayah Kepmendagri Tahun 2025. Nama direpresentasikan dengan TF-IDF n-gram karakter, lalu dianalisis dengan tiga pendekatan. Pertama, klasifikasi provinsi (38 kelas) dan wilayah besar (7 kelas) dengan Naive Bayes, Logistic Regression, dan SVM, memakai pembagian data per nama unik untuk mencegah kebocoran. Model mencapai akurasi sekitar 40\% untuk provinsi (tebakan acak 2,6\%) dan 65\% sampai 68\% untuk wilayah, dengan akurasi top-3 sekitar 90\%. Kedua, klastering 514 kabupaten tanpa label dengan K-Means dan Ward, yang memisahkan wilayah Sunda dari Jawa serta Aceh pesisir dari dataran tinggi Gayo, dengan Adjusted Rand Index 0,42 sampai 0,46 terhadap pembagian wilayah resmi. Ketiga, generator nama berbasis rantai Markov karakter yang 71,7\% hasilnya ditebak classifier sesuai wilayah asalnya. Analisis kesalahan juga menemukan jejak program kolonisasi dan transmigrasi: desa di Lampung paling sering ditebak berasal dari Jawa, tertinggi di Kota Metro (45,5\%). Seluruh model disajikan dalam dasbor interaktif berbasis Streamlit.
+Nama desa di Indonesia menyimpan jejak bahasa dan budaya daerahnya, misalnya awalan ``Ci-'' di tanah Sunda atau akhiran ``-rejo'' di Jawa. Penelitian ini mengukur seberapa banyak informasi tersebut dapat diekstraksi dari susunan huruf saja, memakai 83.758 nama desa dan kelurahan dari kode wilayah Kepmendagri Tahun 2025. Nama direpresentasikan dengan TF-IDF n-gram karakter, lalu dianalisis dengan tiga pendekatan. Pertama, klasifikasi provinsi (38 kelas) dan wilayah besar (7 kelas) dengan Naive Bayes, Logistic Regression, dan SVM, memakai pembagian data per nama unik untuk mencegah kebocoran. Panjang n-gram dan parameter model dipilih dengan validasi silang 5 lipatan pada data latih. Model mencapai akurasi sekitar 43\% untuk provinsi (tebakan acak 2,6\%) dan 67\% sampai 70\% untuk wilayah, dengan akurasi top-3 sekitar 90\%. Kedua, klastering 514 kabupaten tanpa label dengan K-Means dan Ward, yang memisahkan wilayah Sunda dari Jawa serta Aceh pesisir dari dataran tinggi Gayo, dengan Adjusted Rand Index 0,42 sampai 0,46 terhadap pembagian wilayah resmi. Ketiga, generator nama berbasis rantai Markov karakter yang 70,9\% hasilnya ditebak classifier sesuai wilayah asalnya. Analisis kesalahan juga menemukan jejak program kolonisasi dan transmigrasi: desa di Lampung paling sering ditebak berasal dari Jawa, tertinggi di Kota Metro (54,5\%). Seluruh model disajikan dalam dasbor interaktif berbasis Streamlit.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -84,11 +84,11 @@ Hasilnya adalah 83.758 baris dengan 62.769 nama bersih unik dan tanpa nilai koso
 
 \subsection{Representasi Fitur}
 
-Setiap nama diubah menjadi vektor TF-IDF \cite{salton1988} dari n-gram karakter dengan panjang 2 sampai 4. N-gram diambil per kata dengan penanda batas kata, sehingga model dapat membedakan awalan (misalnya ``\_ci'', kata yang diawali ``ci'') dari akhiran (misalnya ``rejo\_''). Bobot fitur $t$ pada nama $d$ adalah
+Setiap nama diubah menjadi vektor TF-IDF \cite{salton1988} dari n-gram karakter dengan panjang 2 sampai 5. N-gram diambil per kata dengan penanda batas kata, sehingga model dapat membedakan awalan (misalnya ``\_ci'', kata yang diawali ``ci'') dari akhiran (misalnya ``rejo\_''). Cara ini mengikuti Treeratpituk dan Giles \cite{treeratpituk2012}, yang memakai n-gram karakter dengan penanda batas kata untuk menebak etnis dari nama orang. Bobot fitur $t$ pada nama $d$ adalah
 \begin{equation}
 w_{t,d} = \left(1 + \ln \mathrm{tf}_{t,d}\right) \cdot \left(\ln \frac{1 + N}{1 + \mathrm{df}_t} + 1\right),
 \end{equation}
-dengan $\mathrm{tf}_{t,d}$ frekuensi $t$ pada $d$, $N$ jumlah nama latih, dan $\mathrm{df}_t$ jumlah nama yang mengandung $t$. Vektor setiap nama kemudian dinormalisasi dengan norma L2. Hanya n-gram yang muncul di minimal dua nama yang dipakai, sehingga diperoleh sekitar 25 ribu fitur.
+dengan $\mathrm{tf}_{t,d}$ frekuensi $t$ pada $d$, $N$ jumlah nama latih, dan $\mathrm{df}_t$ jumlah nama yang mengandung $t$. Logaritma pada tf (\textit{sublinear tf}) dipakai karena n-gram yang muncul dua kali dalam satu nama tidak dua kali lebih penting \cite{manning2008}. Vektor setiap nama kemudian dinormalisasi dengan norma L2. Hanya n-gram yang muncul di minimal dua nama yang dipakai; seleksi fitur berdasarkan \textit{document frequency} seperti ini murah tetapi hasilnya sebanding dengan cara yang lebih mahal \cite{yang1997}. Dengan pengaturan ini diperoleh 61.946 fitur dari data latih. Panjang n-gram, batas kemunculan minimum, dan pemakaian \textit{sublinear tf} dipilih melalui tuning (Subbagian~\ref{sec:tuning}).
 
 \subsection{Klasifikasi}
 
@@ -98,13 +98,22 @@ Banyak nama dipakai oleh lebih dari satu desa, misalnya ``Sidomulyo'' yang muncu
 
 Metrik evaluasi adalah akurasi, macro-F1 (rata-rata F1 semua kelas dengan bobot sama sehingga provinsi kecil dihitung adil), dan akurasi top-3 (persentase jawaban benar yang berada di tiga tebakan teratas). Sebagai pembanding dipakai model yang selalu menebak kelas terbanyak.
 
+\subsection{Tuning Parameter}
+\label{sec:tuning}
+
+Semua parameter dipilih memakai data latih saja, dengan validasi silang 5 lipatan yang juga dibagi per nama unik, sehingga data uji tidak tersentuh sampai evaluasi akhir. Skor yang dipakai adalah rata-rata macro-F1 kelima lipatan. Tuning dilakukan bertahap: (A) panjang n-gram, memakai Logistic Regression untuk target provinsi; (B) batas kemunculan minimum (1, 2, 3, 5) dan \textit{sublinear tf}; (C) parameter setiap model untuk kedua target, yaitu $\alpha$ Naive Bayes serta $C$ Logistic Regression dan SVM. Jika nilai terbaik berada di ujung rentang yang dicoba, rentangnya diperluas.
+
+Dari setiap tahap dipilih pengaturan dengan aturan satu \textit{standard error} \cite{hastie2009}: di antara pengaturan yang skornya tidak lebih dari satu \textit{standard error} di bawah skor terbaik, dipilih yang paling sederhana, yaitu yang fiturnya paling sedikit atau regularisasinya paling kuat. Selain itu jumlah fitur dibatasi paling banyak 70.000, karena ukuran koefisien Logistic Regression sebanding dengan jumlah kelas dikali jumlah fitur, sedangkan model dipakai di dasbor daring.
+
+Model akhir untuk setiap target juga dipilih dari skor validasi silang ini, bukan dari data uji: Logistic Regression dipakai jika selisih macro-F1-nya dengan model terbaik kurang dari 0,02, karena hanya model ini yang sekaligus menghasilkan probabilitas yang wajar dan koefisien per kelas yang dapat ditafsirkan.
+
 \subsection{Analisis Kesalahan}
 
 Model akhir dilatih ulang dengan seluruh data, sehingga tidak dapat dipakai untuk menilai kesalahan pada data yang sama. Untuk analisis kesalahan dipakai prediksi \textit{out-of-fold}: data dibagi lima bagian per nama unik, dan setiap bagian ditebak oleh model yang dilatih dari empat bagian lainnya. Dengan begitu setiap desa memperoleh tebakan dari model yang belum pernah melihat namanya. Dari prediksi ini dihitung \textit{confusion matrix}, persentase desa di luar Jawa yang ditebak sebagai provinsi di Jawa, dan daftar desa yang ditebak sangat yakin ($p \geq 0{,}9$) ke wilayah besar yang berbeda dari labelnya.
 
 \subsection{Klastering}
 
-Setiap kabupaten diwakili oleh rata-rata vektor TF-IDF semua nama desanya, lalu dinormalisasi. Dimensi diperkecil menjadi 20 komponen dengan TruncatedSVD \cite{halko2011}. Dua metode dibandingkan: K-Means \cite{lloyd1982} dengan inisialisasi k-means++ \cite{arthur2007}, dan \textit{agglomerative clustering} dengan kriteria Ward \cite{ward1963}. Jumlah klaster $k = 2$ sampai 15 dinilai dengan \textit{silhouette score} \cite{rousseeuw1987}, yang tidak memakai label. Setelah itu, kecocokan klaster dengan provinsi dan wilayah resmi diukur dengan Adjusted Rand Index (ARI) \cite{hubert1985}, yang bernilai 0 untuk pengelompokan acak dan 1 untuk pengelompokan identik.
+Setiap kabupaten diwakili oleh rata-rata vektor TF-IDF semua nama desanya, lalu dinormalisasi. Untuk klastering dipakai n-gram 2 sampai 4 sesuai \cite{treeratpituk2012}, bukan hasil tuning klasifikasi, karena tuning tersebut memakai label provinsi sebagai ukuran sedangkan klastering tidak boleh memakai label. Dimensi diperkecil menjadi 20 komponen dengan TruncatedSVD \cite{halko2011}. Dua metode dibandingkan: K-Means \cite{lloyd1982} dengan inisialisasi k-means++ \cite{arthur2007}, dan \textit{agglomerative clustering} dengan kriteria Ward \cite{ward1963}. Jumlah klaster $k = 2$ sampai 15 dinilai dengan \textit{silhouette score} \cite{rousseeuw1987}, yang tidak memakai label. Setelah itu, kecocokan klaster dengan provinsi dan wilayah resmi diukur dengan Adjusted Rand Index (ARI) \cite{hubert1985}, yang bernilai 0 untuk pengelompokan acak dan 1 untuk pengelompokan identik.
 
 \subsection{Generator Nama}
 
@@ -152,14 +161,37 @@ Jumlah desa sangat timpang: Jawa Tengah (8.563) memiliki 32 kali lipat jumlah de
 
 Kata pertama nama desa sudah memperlihatkan ciri wilayah (Tabel~\ref{tab:katapertama}): \textit{sungai}, \textit{tumbang}, dan \textit{nanga} di Kalimantan, \textit{tanjung} dan \textit{blang} di Sumatera, \textit{bonto} di Sulawesi, serta \textit{golo} di Nusa Tenggara. Di Jawa polanya berbeda: kata pertama yang paling sering hanya mencakup 0,3\% desa, karena nama Jawa umumnya berupa satu kata gabungan seperti ``Karanganyar'' sehingga ciri khasnya berada di dalam kata.
 
-\subsection{Klasifikasi}
-
-Tabel~\ref{tab:klasifikasi} menunjukkan bahwa ketiga model jauh melampaui pembanding. Untuk provinsi, akurasi sekitar 40\%, atau sekitar 15 kali lipat tebakan acak (2,6\%), dan provinsi yang benar berada di tiga tebakan teratas pada sekitar 65\% kasus. Untuk wilayah besar, akurasi mencapai 65\% sampai 68\% dengan top-3 sekitar 90\%. Perbedaan antarmodel kecil: Naive Bayes unggul di akurasi provinsi, Logistic Regression di macro-F1 provinsi, dan SVM di target wilayah.
-
-Logistic Regression dipilih sebagai model akhir untuk kedua target karena selisih macro-F1-nya dengan model terbaik kurang dari 0,02, sementara hanya model ini yang sekaligus menghasilkan probabilitas (dibutuhkan dasbor) dan koefisien per kelas yang dapat ditafsirkan (dibutuhkan analisis n-gram khas).
+\subsection{Hasil Tuning Parameter}
 
 \begin{table}[!t]
-\caption{Hasil klasifikasi pada data uji (dibagi per nama unik)}
+\caption{Tahap A: panjang n-gram (Logistic Regression, provinsi, validasi silang 5 lipatan pada data latih)}
+\label{tab:tuning}
+\centering
+\begin{tabular}{lrc}
+\toprule
+N-gram & Jumlah fitur & Macro-F1 \\
+\midrule
+2--3 & 5.303 & 0,276 $\pm$ 0,007 \\
+2--4 & 25.638 & 0,316 $\pm$ 0,007 \\
+3--5 & 61.412 & 0,325 $\pm$ 0,005 \\
+\textbf{2--5} & \textbf{61.946} & \textbf{0,330 $\pm$ 0,005} \\
+2--6 & 98.488 & 0,338 $\pm$ 0,006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:tuning} menunjukkan bahwa macro-F1 terus naik seiring bertambahnya panjang n-gram, tetapi kenaikannya mengecil: dari 2--3 ke 2--4 naik 0,040, dari 2--4 ke 2--5 naik 0,015, dan dari 2--5 ke 2--6 hanya 0,008 dengan fitur 1,6 kali lipat. Rentang 2--6 melewati batas 70.000 fitur, sehingga dipilih 2--5. Pada tahap B, kemunculan minimum 1 sedikit lebih baik (0,335) tetapi fiturnya hampir dua kali lipat (113.378), sedangkan nilai 3 dan 5 lebih dari satu \textit{standard error} di bawah nilai 2; maka dipilih 2. \textit{Sublinear tf} praktis tidak berpengaruh (0,3304 dibanding 0,3305), karena nama desa sangat pendek sehingga hampir tidak ada n-gram yang muncul lebih dari sekali dalam satu nama; pengaturan ini dipertahankan sesuai rujukan \cite{manning2008}.
+
+Tahap C menghasilkan $\alpha = 0{,}01$ (provinsi) dan $0{,}03$ (wilayah) untuk Naive Bayes, $C = 10$ dan $C = 2$ untuk Logistic Regression, serta $C = 1$ dan $C = 0{,}25$ untuk SVM. Nilai sebelum tuning ($\alpha = 0{,}1$, $C = 5$, dan $C = 0{,}5$) ternyata bukan yang terbaik; perubahan terbesar terjadi pada Naive Bayes provinsi, yang macro-F1 validasi silangnya naik dari 0,297 menjadi 0,339.
+
+\subsection{Klasifikasi}
+
+Tabel~\ref{tab:klasifikasi} menunjukkan bahwa ketiga model jauh melampaui pembanding. Untuk provinsi, akurasi sekitar 43\%, atau sekitar 17 kali lipat tebakan acak (2,6\%), dan provinsi yang benar berada di tiga tebakan teratas pada sekitar 66\% kasus. Untuk wilayah besar, akurasi mencapai 67\% sampai 70\% dengan top-3 sekitar 90\%. Dibanding sebelum tuning (n-gram 2--4), macro-F1 Logistic Regression pada data uji naik dari 0,330 menjadi 0,357 untuk provinsi dan dari 0,557 menjadi 0,579 untuk wilayah.
+
+Perbedaan antarmodel tetap kecil. Pada validasi silang, macro-F1 provinsi adalah 0,339 $\pm$ 0,003 (Naive Bayes), 0,334 $\pm$ 0,004 (Logistic Regression), dan 0,327 $\pm$ 0,004 (SVM); untuk wilayah 0,568 $\pm$ 0,006, 0,567 $\pm$ 0,007, dan 0,583 $\pm$ 0,009. Selisih Logistic Regression dengan model terbaik adalah 0,005 untuk provinsi dan 0,016 untuk wilayah, keduanya di bawah 0,02, sehingga Logistic Regression dipakai untuk kedua target. Pada data uji selisih untuk wilayah sedikit lebih besar (0,022), tetapi data uji tidak dipakai untuk memilih model agar angka akhirnya tidak terlalu optimistis \cite{kaufman2012}.
+
+\begin{table}[!t]
+\caption{Hasil klasifikasi pada data uji (dibagi per nama unik), setelah tuning}
 \label{tab:klasifikasi}
 \centering
 \begin{tabular}{llccc}
@@ -167,14 +199,14 @@ Logistic Regression dipilih sebagai model akhir untuk kedua target karena selisi
 Target & Model & Akurasi & Macro-F1 & Top-3 \\
 \midrule
 Provinsi & Kelas terbanyak & 0,100 & 0,005 & - \\
- & Naive Bayes & \textbf{0,419} & 0,304 & \textbf{0,648} \\
- & Logistic Regression & 0,401 & \textbf{0,330} & 0,642 \\
- & SVM linear & 0,402 & 0,328 & 0,620 \\
+ & Naive Bayes & \textbf{0,444} & \textbf{0,357} & 0,664 \\
+ & Logistic Regression & 0,434 & \textbf{0,357} & \textbf{0,669} \\
+ & SVM linear & 0,432 & 0,352 & 0,636 \\
 \midrule
 Wilayah & Kelas terbanyak & 0,307 & 0,067 & - \\
- & Naive Bayes & 0,654 & 0,541 & \textbf{0,899} \\
- & Logistic Regression & 0,651 & 0,557 & 0,892 \\
- & SVM linear & \textbf{0,678} & \textbf{0,571} & 0,895 \\
+ & Naive Bayes & 0,677 & 0,580 & 0,902 \\
+ & Logistic Regression & 0,668 & 0,579 & 0,900 \\
+ & SVM linear & \textbf{0,698} & \textbf{0,601} & \textbf{0,903} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -195,7 +227,7 @@ Wilayah & Kelas terbanyak & 0,307 & 0,067 & - \\
 \label{fig:jejak}
 \end{figure*}
 
-Koefisien Logistic Regression memperlihatkan n-gram yang paling mendorong tebakan ke setiap provinsi; enam di antaranya ditampilkan pada Gbr.~\ref{fig:ngram}. Pola yang ditemukan model tanpa diberi tahu sesuai dengan pengetahuan bahasa daerah: ``\_ci'' dan ``eu'' untuk Sunda; ``eu'', ``ie'', dan ``blan'' (\textit{blang}) untuk Aceh, dengan 95\% desa yang mengandung ``blan'' berada di Aceh; konsonan ganda ``pp'', ``ll'', ``kk'' serta ``bont'' (\textit{bonto}) untuk Bugis-Makassar; ``oe'' untuk Timor; ``way'' untuk Lampung; ``koto'' untuk Minangkabau; serta ``aek'' dan ``lau'' untuk Batak, dengan 100\% desa yang mengandung ``\_aek'' berada di Sumatera Utara.
+Koefisien Logistic Regression memperlihatkan n-gram yang paling mendorong tebakan ke setiap provinsi; enam di antaranya ditampilkan pada Gbr.~\ref{fig:ngram}. Pola yang ditemukan model tanpa diberi tahu sesuai dengan pengetahuan bahasa daerah: ``\_ci'' dan ``eu'' untuk Sunda, dengan 68\% dari 1.578 desa yang mengandung ``\_ci'' berada di Jawa Barat; ``eu'', ``ie'', dan ``ee\_'' untuk Aceh, dengan 84\% desa yang mengandung ``eu'' berada di Aceh; konsonan ganda ``pp'', ``ll'', ``kk'', dan ``tt'' untuk Bugis-Makassar; ``oe'' dan ``golo\_'' untuk Nusa Tenggara Timur; ``way\_'' untuk Lampung; ``koto\_'' untuk Minangkabau; ``\_ohoi'' untuk Kei di Maluku; serta ``\_aek'', ``julu\_'', dan ``\_lau\_'' untuk Batak, dengan 100\% desa yang mengandung ``\_aek'' berada di Sumatera Utara. Dengan n-gram sampai 5 huruf, sebagian pola kini tertangkap sebagai kata utuh beserta batasnya, misalnya ``\_way\_'' dan ``\_lau\_''.
 
 \subsection{Analisis Kesalahan dan Jejak Transmigrasi}
 
@@ -206,15 +238,15 @@ Koefisien Logistic Regression memperlihatkan n-gram yang paling mendorong tebaka
 \label{fig:klaster}
 \end{figure*}
 
-Kesalahan model tidak acak. Pasangan yang paling sering tertukar adalah provinsi bertetangga atau hasil pemekaran dengan budaya yang sama: 29,0\% desa DIY ditebak Jawa Tengah dan 28,1\% desa Banten ditebak Jawa Barat. Di tingkat wilayah (Gbr.~\ref{fig:confusion}), 26\% desa Kalimantan ditebak Sumatera, yang dapat dijelaskan oleh kosakata Melayu yang sama seperti \textit{sungai}, \textit{tanjung}, dan \textit{teluk}.
+Kesalahan model tidak acak. Pasangan yang paling sering tertukar adalah provinsi bertetangga atau hasil pemekaran dengan budaya yang sama: 32,9\% desa DIY ditebak Jawa Tengah dan 30,1\% desa Banten ditebak Jawa Barat. Di tingkat wilayah (Gbr.~\ref{fig:confusion}), 25\% desa Kalimantan ditebak Sumatera, yang dapat dijelaskan oleh kosakata Melayu yang sama seperti \textit{sungai}, \textit{tanjung}, dan \textit{teluk}.
 
-Temuan paling menarik adalah jejak transmigrasi. Di provinsi tujuan transmigrasi (Lampung, Sumatera Selatan, Jambi, lima provinsi Kalimantan, dan Sulawesi Tengah), 8,4\% desa ditebak sebagai provinsi di Jawa, hampir dua kali lipat provinsi luar Jawa lainnya (4,3\%). Pola ini paling kuat di Lampung (16,3\%), terutama di Kota Metro (45,5\%) dan Kabupaten Pringsewu (33,6\%), yang berada di kawasan kolonisasi awal sejak 1905 \cite{sudarno2018}. Gbr.~\ref{fig:jejak} memetakan pola ini per kabupaten.
+Temuan paling menarik adalah jejak transmigrasi. Di provinsi tujuan transmigrasi (Lampung, Sumatera Selatan, Jambi, lima provinsi Kalimantan, dan Sulawesi Tengah), 8,5\% desa ditebak sebagai provinsi di Jawa, hampir dua kali lipat provinsi luar Jawa lainnya (4,4\%). Pola ini paling kuat di Lampung (16,7\%), terutama di Kota Metro (54,5\%) dan Kabupaten Pringsewu (32,8\%), yang berada di kawasan kolonisasi awal sejak 1905 \cite{sudarno2018}. Gbr.~\ref{fig:jejak} memetakan pola ini per kabupaten.
 
 Bukti yang tidak bergantung pada model juga ditemukan: 96 desa di luar Jawa memakai nama kabupaten/kota di Jawa sebagai kata utuh, seperti ``Purworejo'', ``Sukoharjo'', ``Klaten'', dan ``Sumbersari Bantul'', dan 41 di antaranya berada di Lampung. Para pendatang menamai desa barunya dengan nama kampung halamannya.
 
-Ada dua catatan. Pertama, Bali juga sering ditebak Jawa (17,9\%), tetapi Bali bukan tujuan transmigrasi; ini lebih tepat dijelaskan oleh kedekatan bahasa dan budaya Jawa dan Bali. Kedua, di Kalimantan dan Sulawesi Tengah angkanya tidak jauh di atas rata-rata. Dugaan penulis, desa transmigrasi yang lebih baru banyak diberi nama berbahasa Indonesia umum seperti ``Karya Jaya'' atau ``Sumber Makmur'', bukan nama Jawa; dugaan ini perlu diuji lebih lanjut.
+Ada dua catatan. Pertama, Bali juga sering ditebak Jawa (22,1\%), tetapi Bali bukan tujuan transmigrasi; ini lebih tepat dijelaskan oleh kedekatan bahasa dan budaya Jawa dan Bali. Kedua, di Kalimantan dan Sulawesi Tengah angkanya tidak jauh di atas rata-rata. Dugaan penulis, desa transmigrasi yang lebih baru banyak diberi nama berbahasa Indonesia umum seperti ``Karya Jaya'' atau ``Sumber Makmur'', bukan nama Jawa; dugaan ini perlu diuji lebih lanjut.
 
-Kandidat kesalahan kode wilayah hanya berjumlah 62 desa (0,07\%). Setelah diperiksa, sebagian besar adalah nama pendek yang kebetulan mirip pola daerah lain, seperti ``Golo'' dan ``Tumba'', atau nama yang memang dipakai di banyak provinsi. Dengan demikian tidak ditemukan tanda jelas kesalahan kode pada data Kepmendagri 2025.
+Kandidat kesalahan kode wilayah hanya berjumlah 148 desa (0,18\%). Setelah diperiksa, sebagian besar adalah nama pendek yang kebetulan mirip pola daerah lain, seperti ``Golo'', ``Siman'', dan ``Wage'', atau nama yang memang dipakai di banyak provinsi. Jumlah ini lebih banyak daripada sebelum tuning (62 desa) karena regularisasi model akhir lebih lemah ($C = 10$), sehingga probabilitasnya lebih sering melewati ambang 0,9; ambang ini perlu disesuaikan atau probabilitasnya dikalibrasi jika daftar kandidat dipakai secara serius. Dengan demikian tidak ditemukan tanda jelas kesalahan kode pada data Kepmendagri 2025.
 
 \subsection{Klastering Kabupaten}
 
@@ -248,14 +280,14 @@ Tabel~\ref{tab:orde} menunjukkan pengaruh orde rantai Markov. Orde 2 menghasilka
 \toprule
 Orde & Nama baru (\%) & Dikenali classifier (\%) \\
 \midrule
-2 & 90,5 & 55,0 \\
-3 & 85,5 & 72,3 \\
-4 & 69,0 & 74,3 \\
+2 & 90,6 & 55,7 \\
+3 & 85,9 & 71,1 \\
+4 & 69,2 & 78,7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Dari 350 nama karangan (50 per wilayah), 71,7\% ditebak classifier sesuai wilayah asal generatornya, jauh di atas tebakan acak (14,3\%). Contoh hasilnya antara lain ``Cikayung'' dan ``Lebangwetan'' (Jawa), ``Lubuk Simodo'' (Sumatera), ``Lintai Hilir'' (Kalimantan), dan ``Wugunggunome'' (Papua). Angka ini perlu dibaca hati-hati: generator cenderung memakai pola yang paling umum di wilayahnya, sehingga wajar jika nama karangan lebih mudah dikenali daripada nama asli. Hasil ini menunjukkan bahwa ciri nama per daerah cukup kuat untuk ditiru, bukan hanya dikenali.
+Dari 350 nama karangan (50 per wilayah), 70,9\% ditebak classifier sesuai wilayah asal generatornya, jauh di atas tebakan acak (14,3\%). Contoh hasilnya antara lain ``Ciliwetan'' dan ``Pagenharjo'' (Jawa), ``Sinamo Keureue'' (Sumatera), ``Tumbangguk'' (Kalimantan), ``Bontulawala'' (Sulawesi), dan ``Kogobaimbut'' (Papua). Angka ini perlu dibaca hati-hati: generator cenderung memakai pola yang paling umum di wilayahnya, sehingga wajar jika nama karangan lebih mudah dikenali daripada nama asli. Hasil ini menunjukkan bahwa ciri nama per daerah cukup kuat untuk ditiru, bukan hanya dikenali.
 
 \subsection{Purwarupa}
 
@@ -263,7 +295,7 @@ Dasbor dapat diakses di \url{https://jejaknama.streamlit.app}. Halaman tebak nam
 
 \section{Kesimpulan dan Saran}
 
-Penelitian ini menunjukkan bahwa nama desa di Indonesia menyimpan informasi budaya yang dapat diukur. Dari susunan huruf saja, model menebak provinsi dengan akurasi sekitar 40\% dan wilayah besar 65\% sampai 68\%, jauh di atas tebakan acak. N-gram yang paling menentukan sesuai dengan ciri bahasa daerah. Klastering tanpa label menghasilkan pembagian yang mengikuti batas bahasa dan suku, seperti pemisahan Sunda dan Jawa. Kesalahan model pun bermakna, karena memperlihatkan jejak kolonisasi dan transmigrasi di Lampung. Terakhir, pola nama per daerah cukup kuat untuk ditiru oleh generator sederhana.
+Penelitian ini menunjukkan bahwa nama desa di Indonesia menyimpan informasi budaya yang dapat diukur. Dari susunan huruf saja, model menebak provinsi dengan akurasi sekitar 43\% dan wilayah besar 67\% sampai 70\%, jauh di atas tebakan acak. Tuning dengan validasi silang menunjukkan bahwa n-gram sampai 5 huruf lebih baik daripada sampai 4 huruf, dan menaikkan macro-F1 Logistic Regression dari 0,330 menjadi 0,357 untuk provinsi. N-gram yang paling menentukan sesuai dengan ciri bahasa daerah. Klastering tanpa label menghasilkan pembagian yang mengikuti batas bahasa dan suku, seperti pemisahan Sunda dan Jawa. Kesalahan model pun bermakna, karena memperlihatkan jejak kolonisasi dan transmigrasi di Lampung. Terakhir, pola nama per daerah cukup kuat untuk ditiru oleh generator sederhana.
 
 Beberapa keterbatasan dan saran pengembangan:
 \begin{itemize}
@@ -295,6 +327,12 @@ Beberapa keterbatasan dan saran pengembangan:
 
 \bibitem{salton1988} G. Salton and C. Buckley, ``Term-weighting approaches in automatic text retrieval,'' \textit{Information Processing \& Management}, vol. 24, no. 5, pp. 513-523, 1988.
 
+\bibitem{treeratpituk2012} P. Treeratpituk and C. L. Giles, ``Name-ethnicity classification and ethnicity-sensitive name matching,'' in \textit{Proc. 26th AAAI Conf. Artificial Intelligence}, Toronto, ON, Canada, 2012, pp. 1141-1147, doi: 10.1609/aaai.v26i1.8324.
+
+\bibitem{manning2008} C. D. Manning, P. Raghavan, and H. Sch\"{u}tze, \textit{Introduction to Information Retrieval}. Cambridge, U.K.: Cambridge Univ. Press, 2008.
+
+\bibitem{yang1997} Y. Yang and J. O. Pedersen, ``A comparative study on feature selection in text categorization,'' in \textit{Proc. 14th Int. Conf. Machine Learning (ICML)}, Nashville, TN, USA, 1997, pp. 412-420.
+
 \bibitem{mccallum1998} A. McCallum and K. Nigam, ``A comparison of event models for naive Bayes text classification,'' in \textit{Proc. AAAI-98 Workshop on Learning for Text Categorization}, 1998, pp. 41-48.
 
 \bibitem{cortes1995} C. Cortes and V. Vapnik, ``Support-vector networks,'' \textit{Machine Learning}, vol. 20, no. 3, pp. 273-297, 1995.
@@ -304,6 +342,8 @@ Beberapa keterbatasan dan saran pengembangan:
 \bibitem{pedregosa2011} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{J. Mach. Learn. Res.}, vol. 12, pp. 2825-2830, 2011.
 
 \bibitem{kaufman2012} S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, ``Leakage in data mining: Formulation, detection, and avoidance,'' \textit{ACM Trans. Knowl. Discov. Data}, vol. 6, no. 4, art. 15, 2012, doi: 10.1145/2382577.2382579.
+
+\bibitem{hastie2009} T. Hastie, R. Tibshirani, and J. Friedman, \textit{The Elements of Statistical Learning: Data Mining, Inference, and Prediction}, 2nd ed. New York, NY, USA: Springer, 2009.
 
 \bibitem{halko2011} N. Halko, P.-G. Martinsson, and J. A. Tropp, ``Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions,'' \textit{SIAM Review}, vol. 53, no. 2, pp. 217-288, 2011.
 
