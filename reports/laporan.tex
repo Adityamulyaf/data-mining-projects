@@ -17,7 +17,7 @@
 
 \begin{document}
 
-\title{Jejak Budaya dalam Nama: Klasifikasi, Klastering, dan Generasi Nama Desa di Indonesia Berbasis N-gram Karakter}
+\title{Jejak Budaya dalam Nama: Klasifikasi, Klastering, dan Pembangkitan Nama Desa di Indonesia Berbasis N-gram Karakter}
 
 \author{
 \IEEEauthorblockN{Dina Hamala Nur Rosyidah (L0124010), Fadhil Rusadi (L0124013), Firizqi Aditya Mulya (L0124016),\\
@@ -186,7 +186,7 @@ Tahap C menghasilkan $\alpha = 0{,}01$ (provinsi) dan $0{,}03$ (wilayah) untuk N
 
 \subsection{Klasifikasi}
 
-Tabel~\ref{tab:klasifikasi} menunjukkan bahwa ketiga model jauh melampaui pembanding. Untuk provinsi, akurasi sekitar 43\%, atau sekitar 17 kali lipat tebakan acak (2,6\%), dan provinsi yang benar berada di tiga tebakan teratas pada sekitar 66\% kasus. Untuk wilayah besar, akurasi mencapai 67\% sampai 70\% dengan top-3 sekitar 90\%. Dibanding sebelum tuning (n-gram 2--4), macro-F1 Logistic Regression pada data uji naik dari 0,330 menjadi 0,357 untuk provinsi dan dari 0,557 menjadi 0,579 untuk wilayah.
+Tabel~\ref{tab:klasifikasi} menunjukkan bahwa ketiga model jauh melampaui pembanding. Untuk provinsi, akurasi sekitar 43\%, atau sekitar 17 kali lipat tebakan acak (2,6\%), dan provinsi yang benar berada di tiga tebakan teratas pada sekitar 66\% kasus. Untuk wilayah besar, akurasi mencapai 67\% sampai 70\% dengan top-3 sekitar 90\%. Untuk target wilayah yang hanya 7 kelas, tiga tebakan sudah mencakup hampir separuh kelas, sehingga angka top-3 wilayah perlu dibaca lebih hati-hati dibanding top-3 provinsi. Dibanding sebelum tuning (n-gram 2--4), macro-F1 Logistic Regression pada data uji naik dari 0,330 menjadi 0,357 untuk provinsi dan dari 0,557 menjadi 0,579 untuk wilayah.
 
 Perbedaan antarmodel tetap kecil. Pada validasi silang, macro-F1 provinsi adalah 0,339 $\pm$ 0,003 (Naive Bayes), 0,334 $\pm$ 0,004 (Logistic Regression), dan 0,327 $\pm$ 0,004 (SVM); untuk wilayah 0,568 $\pm$ 0,006, 0,567 $\pm$ 0,007, dan 0,583 $\pm$ 0,009. Selisih Logistic Regression dengan model terbaik adalah 0,005 untuk provinsi dan 0,016 untuk wilayah, keduanya di bawah 0,02, sehingga Logistic Regression dipakai untuk kedua target. Pada data uji selisih untuk wilayah sedikit lebih besar (0,022), tetapi data uji tidak dipakai untuk memilih model agar angka akhirnya tidak terlalu optimistis \cite{kaufman2012}.
 
