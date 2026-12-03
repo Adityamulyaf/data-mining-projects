@@ -1,63 +1,149 @@
 kode_desa,nama_asli,kabupaten,provinsi,tebakan,keyakinan,provinsi_lain_dengan_nama_sama
-81.02.17.2003,Weer Frawaf,Kabupaten Maluku Tenggara,Maluku,Papua Barat Daya,0.992,0
-72.03.06.2015,Long,Kabupaten Donggala,Sulawesi Tengah,Kalimantan Utara,0.97,0
-61.05.04.2005,Air Nyuruk,Kabupaten Sintang,Kalimantan Barat,Kepulauan Bangka Belitung,0.964,0
-75.05.04.2012,Tumba,Kabupaten Gorontalo Utara,Gorontalo,Kalimantan Tengah,0.963,1
-12.01.05.2007,Tumba,Kabupaten Tapanuli Tengah,Sumatera Utara,Kalimantan Tengah,0.963,1
-11.01.03.2001,Suaq Bakung,Kabupaten Aceh Selatan,Aceh,Kalimantan Timur,0.959,0
-36.03.31.2001,Solear,Kabupaten Tangerang,Banten,Maluku,0.958,0
-33.12.25.2006,Golo,Kabupaten Wonogiri,Jawa Tengah,Nusa Tenggara Timur,0.955,3
-82.01.04.2013,Golo,Kabupaten Halmahera Barat,Maluku Utara,Nusa Tenggara Timur,0.955,3
-95.07.19.2002,Golo,Kabupaten Lanny Jaya,Papua Pegunungan,Nusa Tenggara Timur,0.955,3
-16.11.07.2005,Kebon Jati,Kabupaten Empat Lawang,Sumatera Selatan,Daerah Khusus Ibukota Jakarta,0.953,0
-35.06.15.2008,Blawe,Kabupaten Kediri,Jawa Timur,Aceh,0.953,0
-71.05.09.2004,Radey,Kabupaten Minahasa Selatan,Sulawesi Utara,Papua Barat,0.95,0
-91.71.05.1002,Waena,Kota Jayapura,Papua,Maluku,0.95,0
-91.71.05.2005,Waena,Kota Jayapura,Papua,Maluku,0.95,0
-71.06.05.2005,Klabat,Kabupaten Minahasa Utara,Sulawesi Utara,Papua Barat Daya,0.95,0
-35.15.13.2002,Wage,Kabupaten Sidoarjo,Jawa Timur,Papua Selatan,0.947,2
-73.13.01.2007,Wage,Kabupaten Wajo,Sulawesi Selatan,Papua Selatan,0.947,2
-12.23.01.2011,Sonomartani,Kabupaten Labuhanbatu Utara,Sumatera Utara,Daerah Istimewa Yogyakarta,0.947,0
-82.71.03.1021,Tubo,Kota Ternate,Maluku Utara,Sulawesi Barat,0.946,1
-53.04.13.2008,Teun,Kabupaten Belu,Nusa Tenggara Timur,Aceh,0.944,0
-32.17.15.2004,Celak,Kabupaten Bandung Barat,Jawa Barat,Kepulauan Bangka Belitung,0.943,0
-18.06.21.2007,Ciherang,Kabupaten Tanggamus,Lampung,Jawa Barat,0.941,2
-91.11.03.2010,Namla,Kabupaten Keerom,Papua,Maluku,0.94,0
-35.02.10.2013,Siman,Kabupaten Ponorogo,Jawa Timur,Sumatera Utara,0.936,0
-35.06.18.2004,Siman,Kabupaten Kediri,Jawa Timur,Sumatera Utara,0.936,0
-35.24.09.2017,Siman,Kabupaten Lamongan,Jawa Timur,Sumatera Utara,0.936,0
-53.03.08.2025,Keun,Kabupaten Timor Tengah Utara,Nusa Tenggara Timur,Aceh,0.935,0
-72.10.10.2004,Sibowi,Kabupaten Sigi,Sulawesi Tengah,Papua Barat,0.932,0
-18.01.21.2003,Hatta,Kabupaten Lampung Selatan,Lampung,Maluku,0.93,0
-53.18.06.2025,Bondo Balla,Kabupaten Sumba Barat Daya,Nusa Tenggara Timur,Sulawesi Barat,0.927,0
-16.13.04.2003,Belani,Kabupaten Musi Rawas Utara,Sumatera Selatan,Papua Tengah,0.924,0
-95.01.33.2008,Air Garam,Kabupaten Jayawijaya,Papua Pegunungan,Kepulauan Bangka Belitung,0.921,0
-95.01.36.2009,Air Garam,Kabupaten Jayawijaya,Papua Pegunungan,Kepulauan Bangka Belitung,0.921,0
-95.03.01.2009,Air Garam,Kabupaten Yahukimo,Papua Pegunungan,Kepulauan Bangka Belitung,0.921,0
-12.10.08.2008,Sei Tampang,Kabupaten Labuhanbatu,Sumatera Utara,Kalimantan Tengah,0.921,0
-62.13.04.2008,Biwan,Kabupaten Barito Timur,Kalimantan Tengah,Papua Selatan,0.92,0
-19.02.01.2003,Buluh Tumbang,Kabupaten Belitung,Kepulauan Bangka Belitung,Kalimantan Tengah,0.92,0
-94.07.03.2007,Jae,Kabupaten Intan Jaya,Papua Tengah,Sumatera Utara,0.919,0
-74.01.20.2019,Meura,Kabupaten Kolaka,Sulawesi Tenggara,Aceh,0.919,0
-32.04.35.2003,Loa,Kabupaten Bandung,Jawa Barat,Kalimantan Timur,0.918,1
-53.09.07.2006,Loa,Kabupaten Ngada,Nusa Tenggara Timur,Kalimantan Timur,0.918,1
-64.07.07.2017,Rejo Basuki,Kabupaten Kutai Barat,Kalimantan Timur,Lampung,0.917,1
-73.02.02.1009,Ela Ela,Kabupaten Bulukumba,Sulawesi Selatan,Maluku,0.915,0
-33.15.03.2018,Wolo,Kabupaten Grobogan,Jawa Tengah,Nusa Tenggara Timur,0.915,2
-74.01.10.1001,Wolo,Kabupaten Kolaka,Sulawesi Tenggara,Nusa Tenggara Timur,0.915,2
-95.01.08.2001,Wolo,Kabupaten Jayawijaya,Papua Pegunungan,Nusa Tenggara Timur,0.915,2
-32.06.13.2003,Deudeul,Kabupaten Tasikmalaya,Jawa Barat,Aceh,0.915,0
-53.15.01.2008,Nanga Kantor,Kabupaten Manggarai Barat,Nusa Tenggara Timur,Kalimantan Barat,0.912,0
-74.11.06.2005,Wesalo,Kabupaten Kolaka Timur,Sulawesi Tenggara,Papua Pegunungan,0.912,0
-18.01.18.2012,Triharjo,Kabupaten Lampung Selatan,Lampung,Daerah Istimewa Yogyakarta,0.911,2
-65.04.02.2007,Menjelutung,Kabupaten Tana Tidung,Kalimantan Utara,Kepulauan Bangka Belitung,0.911,0
-33.17.07.2014,Mlawat,Kabupaten Rembang,Jawa Tengah,Papua Barat Daya,0.909,0
-71.06.06.2013,Serei,Kabupaten Minahasa Utara,Sulawesi Utara,Papua,0.909,0
-11.75.03.2008,Muara Batu-batu,Kota Subulussalam,Aceh,Kalimantan Timur,0.904,0
-32.09.09.2003,Sedong Lor,Kabupaten Cirebon,Jawa Barat,Kalimantan Utara,0.904,0
-17.04.06.2003,Linau,Kabupaten Kaur,Bengkulu,Kalimantan Utara,0.903,2
-21.04.05.2008,Linau,Kabupaten Lingga,Kepulauan Riau,Kalimantan Utara,0.903,2
-61.07.08.2003,Monterado,Kabupaten Bengkayang,Kalimantan Barat,Nusa Tenggara Barat,0.901,0
-71.03.17.1016,Santiago,Kabupaten Kepulauan Sangihe,Sulawesi Utara,Sumatera Barat,0.901,0
-74.12.04.2008,Nanga,Kabupaten Konawe Kepulauan,Sulawesi Tenggara,Kalimantan Barat,0.9,0
-74.03.26.2009,Oelongko,Kabupaten Muna,Sulawesi Tenggara,Nusa Tenggara Timur,0.9,0
+81.02.17.2003,Weer Frawaf,Kabupaten Maluku Tenggara,Maluku,Papua Barat Daya,0.995,0
+95.07.19.2002,Golo,Kabupaten Lanny Jaya,Papua Pegunungan,Nusa Tenggara Timur,0.993,3
+33.12.25.2006,Golo,Kabupaten Wonogiri,Jawa Tengah,Nusa Tenggara Timur,0.993,3
+82.01.04.2013,Golo,Kabupaten Halmahera Barat,Maluku Utara,Nusa Tenggara Timur,0.993,3
+82.71.03.1021,Tubo,Kota Ternate,Maluku Utara,Sulawesi Barat,0.983,1
+61.05.04.2005,Air Nyuruk,Kabupaten Sintang,Kalimantan Barat,Kepulauan Bangka Belitung,0.981,0
+65.04.02.2007,Menjelutung,Kabupaten Tana Tidung,Kalimantan Utara,Kepulauan Bangka Belitung,0.979,0
+36.03.31.2001,Solear,Kabupaten Tangerang,Banten,Maluku,0.978,0
+35.24.09.2017,Siman,Kabupaten Lamongan,Jawa Timur,Sumatera Utara,0.978,0
+35.06.18.2004,Siman,Kabupaten Kediri,Jawa Timur,Sumatera Utara,0.978,0
+35.02.10.2013,Siman,Kabupaten Ponorogo,Jawa Timur,Sumatera Utara,0.978,0
+94.07.03.2007,Jae,Kabupaten Intan Jaya,Papua Tengah,Sumatera Utara,0.977,0
+32.04.35.2003,Loa,Kabupaten Bandung,Jawa Barat,Kalimantan Timur,0.977,1
+53.09.07.2006,Loa,Kabupaten Ngada,Nusa Tenggara Timur,Kalimantan Timur,0.977,1
+16.11.07.2005,Kebon Jati,Kabupaten Empat Lawang,Sumatera Selatan,Daerah Khusus Ibukota Jakarta,0.974,0
+72.03.06.2015,Long,Kabupaten Donggala,Sulawesi Tengah,Kalimantan Utara,0.973,0
+35.15.13.2002,Wage,Kabupaten Sidoarjo,Jawa Timur,Papua Selatan,0.973,2
+73.13.01.2007,Wage,Kabupaten Wajo,Sulawesi Selatan,Papua Selatan,0.973,2
+18.06.21.2007,Ciherang,Kabupaten Tanggamus,Lampung,Jawa Barat,0.971,2
+35.73.04.1002,Gadang,Kota Malang,Jawa Timur,Sumatera Barat,0.968,2
+63.71.05.1008,Gadang,Kota Banjarmasin,Kalimantan Selatan,Sumatera Barat,0.968,2
+91.71.05.2005,Waena,Kota Jayapura,Papua,Maluku,0.967,0
+91.71.05.1002,Waena,Kota Jayapura,Papua,Maluku,0.967,0
+12.23.01.2011,Sonomartani,Kabupaten Labuhanbatu Utara,Sumatera Utara,Daerah Istimewa Yogyakarta,0.965,0
+95.03.01.2009,Air Garam,Kabupaten Yahukimo,Papua Pegunungan,Kepulauan Bangka Belitung,0.965,0
+95.01.33.2008,Air Garam,Kabupaten Jayawijaya,Papua Pegunungan,Kepulauan Bangka Belitung,0.965,0
+95.01.36.2009,Air Garam,Kabupaten Jayawijaya,Papua Pegunungan,Kepulauan Bangka Belitung,0.965,0
+53.04.13.2008,Teun,Kabupaten Belu,Nusa Tenggara Timur,Aceh,0.964,0
+32.06.13.2003,Deudeul,Kabupaten Tasikmalaya,Jawa Barat,Aceh,0.964,0
+11.75.02.2011,Dasan Raja,Kota Subulussalam,Aceh,Nusa Tenggara Barat,0.964,0
+18.01.21.2003,Hatta,Kabupaten Lampung Selatan,Lampung,Maluku,0.963,0
+74.03.26.2009,Oelongko,Kabupaten Muna,Sulawesi Tenggara,Nusa Tenggara Timur,0.96,0
+73.18.34.2005,Tumbang Datu,Kabupaten Tana Toraja,Sulawesi Selatan,Kalimantan Tengah,0.959,0
+53.15.01.2008,Nanga Kantor,Kabupaten Manggarai Barat,Nusa Tenggara Timur,Kalimantan Barat,0.959,0
+72.10.10.2004,Sibowi,Kabupaten Sigi,Sulawesi Tengah,Papua Barat,0.958,0
+95.06.04.2034,Lawe,Kabupaten Yalimo,Papua Pegunungan,Aceh,0.958,1
+72.10.07.2010,Lawe,Kabupaten Sigi,Sulawesi Tengah,Aceh,0.958,1
+64.07.07.2017,Rejo Basuki,Kabupaten Kutai Barat,Kalimantan Timur,Lampung,0.957,1
+33.04.16.2001,Batur,Kabupaten Banjarnegara,Jawa Tengah,Bali,0.956,1
+33.22.01.2002,Batur,Kabupaten Semarang,Jawa Tengah,Bali,0.956,1
+35.13.09.2001,Batur,Kabupaten Probolinggo,Jawa Timur,Bali,0.956,1
+74.12.04.2008,Nanga,Kabupaten Konawe Kepulauan,Sulawesi Tenggara,Kalimantan Barat,0.955,0
+73.02.02.1009,Ela Ela,Kabupaten Bulukumba,Sulawesi Selatan,Maluku,0.955,0
+53.03.08.2025,Keun,Kabupaten Timor Tengah Utara,Nusa Tenggara Timur,Aceh,0.955,0
+19.02.01.2003,Buluh Tumbang,Kabupaten Belitung,Kepulauan Bangka Belitung,Kalimantan Tengah,0.954,0
+74.01.20.2019,Meura,Kabupaten Kolaka,Sulawesi Tenggara,Aceh,0.952,0
+33.19.09.2009,Lau,Kabupaten Kudus,Jawa Tengah,Sumatera Utara,0.95,0
+15.01.16.2040,Pasar Senen,Kabupaten Kerinci,Jambi,Daerah Khusus Ibukota Jakarta,0.95,0
+53.11.07.2008,Kadumbul,Kabupaten Sumba Timur,Nusa Tenggara Timur,Banten,0.95,0
+71.06.06.2013,Serei,Kabupaten Minahasa Utara,Sulawesi Utara,Papua,0.947,0
+16.13.04.2003,Belani,Kabupaten Musi Rawas Utara,Sumatera Selatan,Papua Tengah,0.944,0
+71.05.09.2004,Radey,Kabupaten Minahasa Selatan,Sulawesi Utara,Papua Barat,0.943,0
+53.05.09.2019,Blang Merang,Kabupaten Alor,Nusa Tenggara Timur,Aceh,0.943,0
+61.12.01.2005,Tebang Kacang,Kabupaten Kubu Raya,Kalimantan Barat,Kepulauan Riau,0.943,0
+32.17.15.2004,Celak,Kabupaten Bandung Barat,Jawa Barat,Kepulauan Bangka Belitung,0.942,0
+73.08.23.1004,Waetuo,Kabupaten Bone,Sulawesi Selatan,Maluku,0.942,0
+73.22.08.2013,Waetuo,Kabupaten Luwu Utara,Sulawesi Selatan,Maluku,0.942,0
+73.08.03.2014,Waetuo,Kabupaten Bone,Sulawesi Selatan,Maluku,0.942,0
+81.01.14.2001,Liang,Kabupaten Maluku Tengah,Maluku,Kalimantan Utara,0.942,3
+72.07.05.2011,Liang,Kabupaten Banggai Kepulauan,Sulawesi Tengah,Kalimantan Utara,0.942,3
+81.01.21.2003,Liang,Kabupaten Maluku Tengah,Maluku,Kalimantan Utara,0.942,3
+81.09.05.2016,Liang,Kabupaten Buru Selatan,Maluku,Kalimantan Utara,0.942,3
+11.75.03.2008,Muara Batu-batu,Kota Subulussalam,Aceh,Kalimantan Timur,0.941,0
+53.14.06.2006,Lakamola,Kabupaten Rote Ndao,Nusa Tenggara Timur,Sulawesi Tenggara,0.94,0
+12.07.09.2012,Cimahi,Kabupaten Deli Serdang,Sumatera Utara,Jawa Barat,0.94,1
+11.02.13.2021,Beriring Naru,Kabupaten Aceh Tenggara,Aceh,Nusa Tenggara Barat,0.94,0
+74.11.06.2005,Wesalo,Kabupaten Kolaka Timur,Sulawesi Tenggara,Papua Pegunungan,0.938,0
+63.05.03.2002,Labung,Kabupaten Tapin,Kalimantan Selatan,Kepulauan Bangka Belitung,0.937,0
+81.02.15.2002,Debut,Kabupaten Maluku Tenggara,Maluku,Papua Tengah,0.937,0
+61.05.07.2016,Penyak Lalang,Kabupaten Sintang,Kalimantan Barat,Kepulauan Bangka Belitung,0.937,0
+91.11.03.2010,Namla,Kabupaten Keerom,Papua,Maluku,0.937,0
+15.03.03.2013,Lidung,Kabupaten Sarolangun,Jambi,Kalimantan Utara,0.936,0
+53.14.03.2005,Helebeik,Kabupaten Rote Ndao,Nusa Tenggara Timur,Papua Pegunungan,0.935,0
+81.01.25.2009,Way Asih,Kabupaten Maluku Tengah,Maluku,Lampung,0.932,0
+12.01.05.2007,Tumba,Kabupaten Tapanuli Tengah,Sumatera Utara,Kalimantan Tengah,0.932,1
+75.05.04.2012,Tumba,Kabupaten Gorontalo Utara,Gorontalo,Kalimantan Tengah,0.932,1
+71.06.01.2003,Lilang,Kabupaten Minahasa Utara,Sulawesi Utara,Kepulauan Bangka Belitung,0.932,0
+12.10.08.2008,Sei Tampang,Kabupaten Labuhanbatu,Sumatera Utara,Kalimantan Tengah,0.932,0
+74.05.22.2003,Jati Bali,Kabupaten Konawe Selatan,Sulawesi Tenggara,Daerah Khusus Ibukota Jakarta,0.931,0
+14.03.11.2004,Kadur,Kabupaten Bengkalis,Riau,Banten,0.929,2
+21.03.10.2003,Kadur,Kabupaten Natuna,Kepulauan Riau,Banten,0.929,2
+12.03.04.2096,Bulu Mario,Kabupaten Tapanuli Selatan,Sumatera Utara,Sulawesi Selatan,0.929,1
+18.01.18.2012,Triharjo,Kabupaten Lampung Selatan,Lampung,Daerah Istimewa Yogyakarta,0.926,2
+53.09.06.2003,Wawowae,Kabupaten Ngada,Nusa Tenggara Timur,Sulawesi Tenggara,0.926,0
+82.08.04.2011,Dege,Kabupaten Pulau Taliabu,Maluku Utara,Papua Tengah,0.925,0
+91.11.05.2009,Gudang Garam,Kabupaten Keerom,Papua,Kepulauan Bangka Belitung,0.924,1
+11.05.08.2007,Lango,Kabupaten Aceh Barat,Aceh,Gorontalo,0.924,0
+53.03.20.2005,Bannae,Kabupaten Timor Tengah Utara,Nusa Tenggara Timur,Sulawesi Selatan,0.922,0
+75.03.02.1011,Pauwo,Kabupaten Bone Bolango,Gorontalo,Papua Tengah,0.922,0
+73.17.05.2002,Tanjong,Kabupaten Luwu,Sulawesi Selatan,Aceh,0.922,1
+11.01.03.2001,Suaq Bakung,Kabupaten Aceh Selatan,Aceh,Kalimantan Timur,0.921,0
+33.17.07.2014,Mlawat,Kabupaten Rembang,Jawa Tengah,Papua Barat Daya,0.921,0
+36.01.18.2013,Sekong,Kabupaten Pandeglang,Banten,Nusa Tenggara Barat,0.92,0
+53.11.10.2007,Tamma,Kabupaten Sumba Timur,Nusa Tenggara Timur,Sulawesi Barat,0.92,0
+72.06.18.2006,Geresa,Kabupaten Morowali,Sulawesi Tengah,Nusa Tenggara Barat,0.92,0
+35.01.05.2008,Worawari,Kabupaten Pacitan,Jawa Timur,Papua,0.92,0
+61.06.09.2012,Titian Kuala,Kabupaten Kapuas Hulu,Kalimantan Barat,Riau,0.919,0
+61.06.21.2003,Marta Dana,Kabupaten Kapuas Hulu,Kalimantan Barat,Sumatera Selatan,0.919,0
+61.07.08.2003,Monterado,Kabupaten Bengkayang,Kalimantan Barat,Nusa Tenggara Barat,0.919,0
+72.11.03.2010,Kasuari,Kabupaten Banggai Laut,Sulawesi Tengah,Papua Barat Daya,0.919,0
+72.03.18.2007,Bambarimi,Kabupaten Donggala,Sulawesi Tengah,Papua,0.918,0
+72.09.01.2006,Bambu,Kabupaten Tojo Una Una,Sulawesi Tengah,Daerah Khusus Ibukota Jakarta,0.918,1
+76.02.01.2005,Bambu,Kabupaten Mamuju,Sulawesi Barat,Daerah Khusus Ibukota Jakarta,0.918,1
+33.07.13.2006,Buntu,Kabupaten Wonosobo,Jawa Tengah,Sulawesi Selatan,0.917,1
+32.10.16.2005,Buntu,Kabupaten Majalengka,Jawa Barat,Sulawesi Selatan,0.917,1
+33.01.06.2014,Buntu,Kabupaten Cilacap,Jawa Tengah,Sulawesi Selatan,0.917,1
+51.02.05.2001,Sudimara,Kabupaten Tabanan,Bali,Banten,0.916,1
+11.01.13.2004,Malaka,Kabupaten Aceh Selatan,Aceh,Daerah Khusus Ibukota Jakarta,0.916,3
+73.10.12.2005,Malaka,Kabupaten Pangkajene dan Kepulauan,Sulawesi Selatan,Daerah Khusus Ibukota Jakarta,0.916,3
+52.08.05.2004,Malaka,Kabupaten Lombok Utara,Nusa Tenggara Barat,Daerah Khusus Ibukota Jakarta,0.916,3
+35.02.11.2016,Sedarat,Kabupaten Ponorogo,Jawa Timur,Kepulauan Riau,0.915,0
+92.11.01.2002,Nuhuwei,Kabupaten Manokwari Selatan,Papua Barat,Maluku,0.915,0
+82.06.02.2012,Sailal,Kabupaten Halmahera Timur,Maluku Utara,Papua Barat Daya,0.915,0
+33.01.24.2004,Klaces,Kabupaten Cilacap,Jawa Tengah,Papua Barat Daya,0.915,0
+15.04.07.2006,Petajen,Kabupaten Batanghari,Jambi,Bali,0.914,0
+81.71.01.1012,Waihaong,Kota Ambon,Maluku,Nusa Tenggara Timur,0.913,0
+63.08.10.2009,Sungai Haji,Kabupaten Hulu Sungai Utara,Kalimantan Selatan,Sumatera Barat,0.913,0
+11.01.06.2028,Arafah,Kabupaten Aceh Selatan,Aceh,Papua Barat Daya,0.912,0
+82.04.03.2020,Kotalow,Kabupaten Halmahera Selatan,Maluku Utara,Sulawesi Utara,0.912,0
+16.03.01.2011,Embawang,Kabupaten Muara Enim,Sumatera Selatan,Kalimantan Barat,0.911,0
+32.02.31.2004,Seuseupan,Kabupaten Sukabumi,Jawa Barat,Aceh,0.911,1
+36.01.29.2001,Seuseupan,Kabupaten Pandeglang,Banten,Aceh,0.911,1
+32.09.34.2001,Seuseupan,Kabupaten Cirebon,Jawa Barat,Aceh,0.911,1
+16.10.01.2016,Kelampadu,Kabupaten Ogan Ilir,Sumatera Selatan,Kalimantan Barat,0.911,0
+13.75.02.1003,Puhun Tembok,Kota Bukittinggi,Sumatera Barat,Bali,0.91,0
+76.01.10.2001,Bambaira,Kabupaten Pasangkayu,Sulawesi Barat,Papua,0.91,0
+16.08.09.2027,Darma Buana,Kabupaten Ogan Komering Ulu Timur,Sumatera Selatan,Sulawesi Barat,0.908,0
+72.01.04.1009,Luwuk,Kabupaten Banggai,Sulawesi Tengah,Kalimantan Tengah,0.908,2
+35.14.06.2013,Luwuk,Kabupaten Pasuruan,Jawa Timur,Kalimantan Tengah,0.908,2
+36.04.33.2006,Luwuk,Kabupaten Serang,Banten,Kalimantan Tengah,0.908,2
+61.06.06.2013,Bakong Permai,Kabupaten Kapuas Hulu,Kalimantan Barat,Kepulauan Riau,0.908,0
+53.16.02.2007,Pagomogo,Kabupaten Nagekeo,Nusa Tenggara Timur,Papua Tengah,0.908,0
+32.15.05.2007,Klari,Kabupaten Karawang,Jawa Barat,Papua Barat Daya,0.908,1
+33.09.14.2014,Klari,Kabupaten Boyolali,Jawa Tengah,Papua Barat Daya,0.908,1
+35.11.15.2002,Kladi,Kabupaten Bondowoso,Jawa Timur,Papua Barat Daya,0.907,0
+18.72.05.1003,Sumbersari Bantul,Kota Metro,Lampung,Daerah Istimewa Yogyakarta,0.906,0
+74.01.10.1001,Wolo,Kabupaten Kolaka,Sulawesi Tenggara,Nusa Tenggara Timur,0.906,2
+33.15.03.2018,Wolo,Kabupaten Grobogan,Jawa Tengah,Nusa Tenggara Timur,0.906,2
+95.01.08.2001,Wolo,Kabupaten Jayawijaya,Papua Pegunungan,Nusa Tenggara Timur,0.906,2
+81.08.01.2002,Patti,Kabupaten Maluku Barat Daya,Maluku,Sulawesi Selatan,0.905,0
+35.24.10.2006,Pangean,Kabupaten Lamongan,Jawa Timur,Kalimantan Utara,0.905,0
+18.02.08.2010,Rama Oetama,Kabupaten Lampung Tengah,Lampung,Nusa Tenggara Timur,0.903,0
+74.05.20.2002,Baito,Kabupaten Konawe Selatan,Sulawesi Tenggara,Papua Selatan,0.903,0
+72.11.05.2003,Paisulamo,Kabupaten Banggai Laut,Sulawesi Tengah,Maluku Utara,0.902,0
+53.15.05.2005,Warloka,Kabupaten Manggarai Barat,Nusa Tenggara Timur,Maluku,0.901,0
+81.04.12.2003,Parbulu,Kabupaten Buru,Maluku,Sumatera Utara,0.901,0
+61.11.01.2001,Sutera,Kabupaten Kayong Utara,Kalimantan Barat,Bali,0.901,0
+19.02.01.2014,Aik Ketekok,Kabupaten Belitung,Kepulauan Bangka Belitung,Nusa Tenggara Barat,0.9,0

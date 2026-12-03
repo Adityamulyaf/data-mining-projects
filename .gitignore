@@ -28,3 +28,6 @@ desktop.ini
 
 # batas wilayah mentah (24 MB), diunduh otomatis oleh src/convert_geo.py
 data/raw/wilayah_level_1_2.sql
+
+# virtualenv lokal
+datmin/

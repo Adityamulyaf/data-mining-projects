@@ -30,7 +30,9 @@ class GeneratorNama:
     def latih(self, daftar_nama):
         """daftar_nama: iterable string nama bersih (huruf kecil). Nama kembar dihitung sekali."""
         hitung = defaultdict(Counter)
-        for nama in set(daftar_nama):
+        # diurutkan supaya hasil sama di setiap proses: urutan isi set() berubah-ubah
+        # karena hash randomization, sehingga seed yang sama bisa memberi nama berbeda
+        for nama in sorted(set(daftar_nama)):
             teks = AWAL * self.orde + nama + AKHIR
             for i in range(len(teks) - self.orde):
                 hitung[teks[i:i + self.orde]][teks[i + self.orde]] += 1
