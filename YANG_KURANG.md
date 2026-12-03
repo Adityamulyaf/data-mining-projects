@@ -1,6 +1,6 @@
 # Yang Masih Kurang dari Notebook
 
-Daftar hal yang belum ada di notebook 01–05. Tuning parameter tidak dimasukkan karena sudah tercatat di notebook 02 bagian 7.
+Daftar hal yang belum ada di notebook 01–05. Tuning parameter sudah dikerjakan di notebook 02a, dan semua angka di dokumen ini sudah memakai hasil setelah tuning (diperbarui 3 Desember 2026). Poin yang sudah beres ditandai **✅ Selesai**.
 
 Urutan: dari yang paling berpengaruh ke kesimpulan, sampai yang sekadar kerapian.
 
@@ -8,18 +8,16 @@ Urutan: dari yang paling berpengaruh ke kesimpulan, sampai yang sekadar kerapian
 
 ## A. Evaluasi klasifikasi (notebook 02)
 
-### 1. Hanya satu kali split, tanpa ukuran variasi
+### 1. Hanya satu kali split, tanpa ukuran variasi ✅ Selesai
 
-Model diuji pada satu split 80:20. Selisih antarmodel sangat tipis:
+Notebook 02a menjalankan 5-fold `GroupKFold` per nama unik di data latih, dan notebook 02 sekarang memilih model dari macro-F1 rata-rata ± standar deviasi (`reports/tuning_pilihan.csv`):
 
-| Target | Terbaik | LR | Selisih |
+| Target | Terbaik (CV) | LR (CV) | Selisih |
 | --- | --- | --- | --- |
-| provinsi | LR 0,330 | 0,330 | 0,000 (SVM 0,328) |
-| wilayah | SVM 0,571 | 0,557 | 0,014 |
+| provinsi | NB 0,339 ± 0,003 | 0,334 ± 0,004 | 0,005 |
+| wilayah | SVM 0,583 ± 0,009 | 0,567 ± 0,007 | 0,016 |
 
-Belum diketahui apakah selisih ini nyata atau hanya kebetulan dari split tersebut.
-
-**Saran:** jalankan `GroupKFold(n_splits=5)` per nama unik (sudah dipakai di notebook 04), lalu laporkan macro-F1 sebagai **rata-rata ± standar deviasi**. Kalau selisih 0,014 masih di dalam standar deviasi, pemilihan LR untuk wilayah jadi sulit dibantah.
+Kedua selisih berada di sekitar 1–2 standar deviasi, jadi pemilihan LR bisa dipertahankan.
 
 ### 2. Tidak ada skor per kelas
 
@@ -31,7 +29,7 @@ Macro-F1 adalah rata-rata dari 38 skor F1, tapi skor per provinsinya tidak perna
 
 Satu nama bisa dipakai di banyak provinsi (misalnya "sidomulyo" ada di 98 desa). Untuk nama seperti itu, model tidak mungkin selalu benar.
 
-**Saran:** hitung akurasi maksimum teoretis, yaitu kalau setiap nama selalu ditebak sebagai provinsi yang paling sering memakai nama itu. Angka ini memberi konteks: akurasi 0,40 itu buruk, atau sudah dekat batasnya?
+**Saran:** hitung akurasi maksimum teoretis, yaitu kalau setiap nama selalu ditebak sebagai provinsi yang paling sering memakai nama itu. Angka ini memberi konteks: akurasi 0,43 itu buruk, atau sudah dekat batasnya?
 
 ### 4. Probabilitas belum dicek kalibrasinya
 
@@ -41,15 +39,17 @@ Dashboard, notebook 04 (syarat keyakinan ≥ 0,9) dan notebook 05 (kolom `keyaki
 
 ### 5. Dugaan soal prior Naive Bayes belum diuji
 
-NB punya accuracy tertinggi untuk provinsi (0,419) tapi macro-F1 lebih rendah dari LR (0,304 vs 0,330). Dugaannya: prior membuat NB condong ke provinsi yang desanya banyak.
+Sebelum tuning, NB punya accuracy tertinggi untuk provinsi (0,419) tapi macro-F1 lebih rendah dari LR (0,304 vs 0,330). Setelah tuning (alpha 0,01), selisih macro-F1 itu hilang (keduanya 0,357), tetapi accuracy NB tetap tertinggi (0,444 vs 0,434). Dugaan bahwa prior membuat NB condong ke provinsi yang desanya banyak masih belum diuji.
 
-**Saran:** latih ulang dengan `MultinomialNB(alpha=0.1, fit_prior=False)`, lalu bandingkan macro-F1-nya.
+**Saran:** latih ulang dengan `MultinomialNB(alpha=0.01, fit_prior=False)`, lalu bandingkan accuracy dan macro-F1-nya.
 
 ---
 
 ## B. Alasan pemilihan model (notebook 02 bagian 4)
 
-### 6. Kalimat "hanya LR yang memenuhi keduanya" kurang tepat
+### 6. Kalimat "hanya LR yang memenuhi keduanya" kurang tepat ✅ Selesai di notebook 02
+
+Notebook 02 sudah diperbaiki: syarat yang menentukan adalah probabilitas, dan SVM juga punya koefisien. **Yang belum:** slide 16 presentasi dan `docs/koreksi_presentasi_lengkap.md` masih menulis "Hanya Logistic Regression yang punya keduanya".
 
 Notebook 02 memilih LR karena butuh (1) probabilitas dan (2) koefisien per kelas. Dua hal yang perlu diluruskan:
 
@@ -75,7 +75,7 @@ Kebutuhan probabilitas juga bukan hanya untuk dashboard. Probabilitas dipakai di
 
 ### 7. Temuan transmigrasi tanpa uji statistik
 
-8,4% (provinsi tujuan transmigrasi) vs 4,3% (provinsi lain) terlihat jauh, tapi signifikansinya belum diuji.
+8,5% (provinsi tujuan transmigrasi) vs 4,4% (provinsi lain) terlihat jauh, tapi signifikansinya belum diuji.
 
 **Saran:** uji chi-square (`scipy.stats.chi2_contingency`) atau selang kepercayaan untuk selisih dua proporsi.
 
@@ -104,8 +104,8 @@ Notebook 03 sudah menguji kepekaan terhadap jumlah dimensi SVD. Yang belum:
 
 | Lokasi | Tertulis | Seharusnya |
 | --- | --- | --- |
-| Notebook 03 bagian 2 | "sekitar 25 ribu n-gram" | 28.004. Angka 25.638 adalah vocab data latih di notebook 02 |
-| `docs/panduan_presentasi.md` | generator 71,7% dikenali, contoh nama lama (Cikayung, dll.) | 70,9% dan contoh nama di `data/processed/nama_karangan.csv` |
+| ~~Notebook 03 bagian 2~~ ✅ | "sekitar 25 ribu n-gram" | sudah diganti 28 ribu |
+| ~~`docs/panduan_presentasi.md`~~ ✅ | angka sebelum tuning, generator 71,7%, contoh nama lama | sudah diperbarui ke angka setelah tuning |
 | Slide Research Limitations (PDF asli) | Bali dekat dengan Jawa | peta klaster menempatkan Bali sebagian besar di klaster Melayu |
 | `docs/panduan_presentasi.md` | Gedong Tataan (1905) | belum ada di output notebook. Perlu sumber, atau dihapus |
 
@@ -115,16 +115,17 @@ Notebook 03 sudah menguji kepekaan terhadap jumlah dimensi SVD. Yang belum:
 
 **Saran:** tulis di docstring dan laporan bahwa pembagian ini mengikuti kelompok pulau besar yang umum dipakai (Sumatera, Jawa, Bali-Nusa Tenggara, Kalimantan, Sulawesi, Maluku, Papua), lengkap dengan rujukannya.
 
-### 12. Perubahan notebook 02 belum di-commit
+### 12. Perubahan notebook 02 belum di-commit ✅ Selesai
 
-`notebooks/02_classification.ipynb` berstatus modified di git. Pastikan sudah Restart and Run All sebelum commit, supaya `reports/metrics_baseline.csv` dan model di `models/` sesuai dengan isi notebook.
+Notebook 02 sudah di-commit bersama hasil tuning, dan `models/` sesuai dengan isinya (n-gram 2–5, LR `C=10` provinsi dan `C=2` wilayah).
 
 ---
 
 ## Prioritas kalau waktu terbatas
 
-1. **No. 1** (CV 5 lipatan ± std): langsung memperkuat pemilihan model.
-2. **No. 6** (perbaiki kalimat alasan LR): hanya mengubah teks.
+1. ~~**No. 1** (CV 5 lipatan ± std)~~ ✅ selesai lewat tuning.
+2. **No. 6** (kalimat alasan LR): notebook sudah, tinggal slide 16.
 3. **No. 2** (skor per provinsi): satu baris kode.
-4. **No. 10** (angka tidak sinkron): menghindari pertanyaan penguji.
+4. **No. 10** (angka tidak sinkron): sisa dua baris, Bali di slide dan sumber Gedong Tataan.
 5. **No. 7** (uji chi-square transmigrasi): satu sel, membuat temuan utama lebih kuat.
+6. **No. 4** (kalibrasi probabilitas): makin penting setelah tuning, karena model `C=10` lebih yakin dan kandidat salah kode naik dari 62 ke 148.

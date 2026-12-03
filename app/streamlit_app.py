@@ -268,8 +268,8 @@ def halaman_tebak():
                    judul_skala="peluang (%)", tinggi=380)
         st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
-    st.caption("Akurasi model pada nama yang belum pernah dilihat: sekitar 40 persen untuk provinsi (tebakan acak 2,6 persen) "
-               "dan sekitar 65 persen untuk tujuh wilayah besar. Jawaban benar ada di tiga tebakan teratas pada sekitar 65 persen kasus.")
+    st.caption("Akurasi model pada nama yang belum pernah dilihat: sekitar 43 persen untuk provinsi (tebakan acak 2,6 persen) "
+               "dan sekitar 67 persen untuk tujuh wilayah besar. Provinsi yang benar ada di tiga tebakan teratas pada sekitar 67 persen kasus.")
 
 
 # ---------------------------------------------------------------- halaman 2

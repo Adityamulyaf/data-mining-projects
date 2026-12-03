@@ -16,10 +16,10 @@ Coba langsung: **[jejaknama.streamlit.app](https://jejaknama.streamlit.app)**
 
 | Analisis                  | Hasil                                                                                                |
 | ------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Tebak provinsi (38 kelas) | akurasi 40%, top-3 65% (tebakan acak 2,6%)                                                           |
-| Tebak wilayah (7 kelas)   | akurasi 65%, top-3 90% (tebakan acak 14%)                                                            |
+| Tebak provinsi (38 kelas) | akurasi 43%, top-3 67% (tebakan acak 2,6%)                                                           |
+| Tebak wilayah (7 kelas)   | akurasi 67%, top-3 90% (tebakan acak 14%)                                                            |
 | Klastering kabupaten      | memisahkan Sunda dan Jawa, Aceh pesisir dan Gayo, tanah Batak dan pesisir Melayu, tanpa diberi label |
-| Jejak transmigrasi        | desa di Lampung paling sering ditebak "Jawa", terutama Kota Metro (45%) dan Pringsewu (34%)          |
+| Jejak transmigrasi        | desa di Lampung paling sering ditebak "Jawa", terutama Kota Metro (55%) dan Pringsewu (33%)          |
 | Generator                 | 71% nama karangan ditebak classifier sesuai wilayah asalnya                                          |
 
 ## Menjalankan

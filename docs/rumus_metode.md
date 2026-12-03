@@ -18,16 +18,19 @@ Notasi umum:
 
 ## 1. Representasi teks: `TfidfVectorizer`
 
-Dipakai di notebook 02, 03, 04.
+Dipakai di notebook 02, 03, 04. Parameter klasifikasi (notebook 02 dan 04) adalah hasil tuning di notebook 02a. Klastering (notebook 03) sengaja tetap memakai n-gram 2 sampai 4, karena tuning memakai label provinsi sebagai ukuran, sedangkan klastering tidak boleh memakai label.
 
 ```python
+# klasifikasi (notebook 02, 04) dan model di models/
+TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True)
+# klastering (notebook 03)
 TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True)
 # default yang ikut terpakai: norm="l2", use_idf=True, smooth_idf=True
 ```
 
 ### 1.1 Tokenisasi `char_wb`
 
-Setiap kata diberi spasi di depan dan di belakang, lalu dipotong menjadi n-gram 2 sampai 4 huruf. N-gram tidak melewati batas kata.
+Setiap kata diberi spasi di depan dan di belakang, lalu dipotong menjadi n-gram 2 sampai 5 huruf (2 sampai 4 di notebook 03). N-gram tidak melewati batas kata.
 
 ```text
 "cibodas" → " c" "ci" "ib" ... "s "  " ci" "cib" ... "as "  " cib" ... "das "
@@ -43,7 +46,14 @@ $$
 
 dengan $\text{df}(t)$ = jumlah nama desa yang mengandung $t$.
 
-Pada seluruh data: 39.676 n-gram unik → **28.004** setelah filter.
+Pada seluruh data:
+
+| Rentang | Sebelum filter | Setelah `min_df=2` |
+| --- | --- | --- |
+| 2 sampai 5 (klasifikasi) | 126.613 | **70.476** |
+| 2 sampai 4 (klastering) | 39.676 | **28.004** |
+
+Model di notebook 02 dilatih ulang di seluruh data sehingga vocab-nya 70.476. Saat tuning dan pengujian (hanya data latih), vocab-nya 61.946.
 
 ### 1.3 TF (dengan `sublinear_tf=True`)
 
@@ -95,7 +105,7 @@ $$
 
 Hasilnya 67.374 baris latih dan 16.384 baris uji. Proporsinya tidak tepat 80:20 karena yang dihitung 20% **nama**, bukan 20% baris.
 
-### 2.2 `GroupKFold` (notebook 04)
+### 2.2 `GroupKFold` (notebook 02a dan 04)
 
 ```python
 GroupKFold(n_splits=5, shuffle=True, random_state=SEED)
@@ -107,7 +117,9 @@ Grup (nama unik) dibagi ke 5 lipatan. Setiap lipatan bergiliran menjadi data uji
 
 ## 3. Klasifikasi
 
-### 3.1 `MultinomialNB(alpha=0.1)`
+### 3.1 `MultinomialNB(alpha=...)`
+
+Nilai hasil tuning: $lpha = 0{,}01$ (provinsi) dan $lpha = 0{,}03$ (wilayah).
 
 **Prior kelas** (dari jumlah sampel, karena `fit_prior=True`):
 
@@ -137,7 +149,9 @@ P(c \mid \mathbf{x}) = \frac{\exp(s_c)}{\sum_{k} \exp(s_k)},
 \qquad s_c = \ln P(c) + \sum_t x_t \ln \hat\theta_{c,t}
 $$
 
-### 3.2 `LogisticRegression(C=5, max_iter=2000, class_weight="balanced")`
+### 3.2 `LogisticRegression(C=..., max_iter=2000, class_weight="balanced")`
+
+Nilai hasil tuning: $C = 10$ (provinsi) dan $C = 2$ (wilayah). Ini model akhir untuk kedua target.
 
 Untuk data multikelas, solver default `lbfgs` memakai **regresi logistik multinomial (softmax)**.
 
@@ -155,7 +169,7 @@ $$
 \;-\; C \sum_{i=1}^{N} s_{y_i} \ln P(y_i \mid \mathbf{x}_i)
 $$
 
-- $C = 5$: makin besar $C$, makin lemah regularisasi (model lebih bebas mengikuti data latih).
+- $C$: makin besar $C$, makin lemah regularisasi (model lebih bebas mengikuti data latih). $C = 10$ untuk provinsi berarti regularisasinya cukup lemah, sehingga probabilitasnya cenderung lebih yakin.
 - $s_{y_i}$: bobot kelas dari `class_weight="balanced"` (lihat 3.4).
 - `max_iter=2000`: batas iterasi L-BFGS.
 
@@ -163,7 +177,9 @@ $$
 
 Koefisien $w_{k,t}$ dapat dibaca langsung: nilai positif besar berarti n-gram $t$ menjadi ciri khas kelas $k$. Inilah sumber tabel "n-gram khas daerah".
 
-### 3.3 `LinearSVC(C=0.5, class_weight="balanced")`
+### 3.3 `LinearSVC(C=..., class_weight="balanced")`
+
+Nilai hasil tuning: $C = 1$ (provinsi) dan $C = 0{,}25$ (wilayah).
 
 Default: `loss="squared_hinge"`, `penalty="l2"`, multikelas dengan **one-vs-rest**, sehingga ada $K$ classifier biner.
 
@@ -175,7 +191,7 @@ $$
 \;+\; C \sum_{i=1}^{N} s_{y_i} \,\Big[\max\big(0,\; 1 - y_i^{(k)} (\mathbf{w}_k^\top \mathbf{x}_i + b_k)\big)\Big]^2
 $$
 
-- $C = 0{,}5$: regularisasi lebih kuat daripada LR.
+- $C = 1$ dan $0{,}25$: regularisasi lebih kuat daripada LR untuk target yang sama.
 - Catatan liblinear: intercept $b_k$ ikut diregularisasi (melalui `intercept_scaling=1`).
 
 **Prediksi:**
@@ -272,6 +288,8 @@ $$
 \mathbf{V} \approx \mathbf{U}_k \boldsymbol{\Sigma}_k \mathbf{Q}_k^\top,
 \qquad k = 20
 $$
+
+Pada data ini, 20 komponen mewakili 38,9% variansi (`svd.explained_variance_ratio_.sum()`).
 
 Koordinat baru setiap kabupaten (`fit_transform`):
 
